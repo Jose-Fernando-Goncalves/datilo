@@ -1,0 +1,25 @@
+/* tela do pedido */
+.pedido{position:relative}.quadro{position:relative}.giro{position:relative;overflow:hidden;background:var(--f);transition:background .5s}
+.gira-dica{position:absolute;z-index:3;left:50%;bottom:16px;transform:translateX(-50%);background:#fff;color:#1c1c20;border-radius:99px;padding:8px 16px 8px 12px;font-weight:600;font-size:15px;display:flex;gap:8px;align-items:center;white-space:nowrap;pointer-events:none;transition:opacity .4s}.giro.mexeu .gira-dica{opacity:0}
+.res{z-index:2}.res .soma{font-weight:800;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}.res .ok{height:62px;justify-content:center;font-size:18px;width:100%}.res small{display:block;font-size:14.5px;margin-top:10px}
+.mini{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:8px}.mini a,.mini button{padding:0;min-height:44px;display:inline-flex;align-items:center;font-weight:600;font-size:15px;color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}.mini :hover{text-decoration-thickness:3px}
+.pcs{list-style:none;padding:0}.pcs img{object-fit:contain}.pcs b,.pcs span,.pcs em{display:block}.pcs em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.pcs b{line-height:1.2}.pcs span{font-size:14px;line-height:1.3}
+
+/* vitrine de ponta a ponta */
+.pedido{background:var(--f);color:var(--t)}.pedido .quadro{height:100svh;min-height:680px;display:grid;grid-template-rows:1fr auto}.pedido .giro:before{content:"";position:absolute;left:-5%;right:-5%;bottom:-60%;height:100%;border-radius:50%;background:#fff;opacity:.16}
+.pedido .res{position:absolute;right:max(36px,calc(50vw - 620px));top:64px;width:370px}.pedido .res h2{font-size:34px}.pedido .soma{font-size:66px;margin:16px 0 22px}.pedido .gira-dica{left:36%}
+.pedido .pcs{background:#fff;color:#1c1c20;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:16px max(20px,calc(50vw - 700px)) 20px}.pedido .pcs li{padding:0 10px;border-left:1.5px solid #e9e4db;min-width:0}.pedido .pcs li:first-child{border:0}.pedido .pcs img{width:100%;height:78px;margin-bottom:8px}.pedido .pcs span{color:#4d4b55;min-height:55px;margin:3px 0 5px}
+
+.pedido .pcs img{border-radius:12px;background:#f1ece3}.pedido .pcs .cena img{object-fit:cover;background:color-mix(in srgb,var(--f) 34%,#fff)}
+
+@media(min-width:1600px){.pedido .res{width:460px;top:14vh;right:max(60px,calc(50vw - 800px))}.pedido .res h2{font-size:44px}.pedido .soma{font-size:82px}.pedido .res small,.mini a,.mini button{font-size:17px}.pedido .pcs{padding-inline:max(20px,calc(50vw - 860px))}.pedido .pcs img{height:104px}.pcs b,.pcs em{font-size:18px}.pcs span{font-size:16px}}
+@media(max-width:1199px){.pedido .giro:before{display:none}.pedido .gira-dica{left:50%}.pedido .quadro{height:auto;grid-template-rows:none}.pedido .giro{height:470px}.pedido .res{position:static;width:auto;padding:10px 36px 26px}.pedido .res .ok{max-width:420px}.pedido .pcs{grid-auto-flow:row;grid-template-columns:repeat(5,1fr);gap:18px 0}}
+@media(max-width:900px){
+.pedido .quadro{display:flex;flex-direction:column;height:auto;min-height:0}.pedido .giro{height:320px;position:relative;flex:none}.res{order:0}.pedido .pcs{order:3}.pedido .gira-dica{left:50%}
+.pedido .res .soma{font-size:46px}
+.pedido .res{padding:4px 20px 22px}.pedido .res .ok{max-width:none}.pedido .res h2{font-size:28px}.pedido .soma{margin:8px 0 16px}.pedido .pcs{display:block;padding:8px 20px 28px;border-radius:26px 26px 0 0}.pedido .pcs li{display:grid;grid-template-columns:86px 1fr auto;gap:0 12px;align-items:center}.pedido .pcs li{border:0;border-top:1.5px solid #e9e4db;padding:10px 0}.pedido .pcs img{grid-row:1/3;width:86px;height:60px;margin:0}.pedido .pcs b{align-self:end}.pedido .pcs span{grid-column:2;align-self:start;min-height:0;margin:0}.pedido .pcs em{grid-column:3;grid-row:1/3}
+}
+@media(min-width:600px) and (max-width:900px){.pedido .giro{height:430px}}
+@media(min-width:901px) and (max-width:1199px){.pedido .pcs li:nth-child(5n+1){border:0}}
+/* sem 3D: a foto fica ao lado do total */
+#cv-pedido>img{position:absolute;left:6%;top:4%;width:88%;height:92%;object-fit:contain}@media(min-width:1200px){#cv-pedido>img{left:2%;width:60%}}

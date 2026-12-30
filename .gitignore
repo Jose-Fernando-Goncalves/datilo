@@ -1,0 +1,8 @@
+node_modules/
+.vercel/
+.env*
+__pycache__/
+# estudos de layout, só no computador
+direcoes/
+fotos/direcoes/
+fotos/pedido/

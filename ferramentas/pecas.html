@@ -1,0 +1,28 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#888}canvas{width:640px;height:480px;display:block}</style><canvas id=c></canvas>
+<script type=importmap>{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type=module>
+import * as T from 'three';import * as M from '../js/modelo.js';import {Estudio} from '../js/estudio.js';import {SWITCHES,CORES_TECLAS,layout,PRONTAS,para3D} from '../js/dados.js';
+const e=new Estudio(c,{fonte:'Arial',calmo:true,guardar:true,dpr:2});e.pausado=true;
+const cfg=k=>para3D({...PRONTAS[k],cabo:'semfio'});
+const g=new T.Group();e.cena.add(g);
+const S=(geo,m)=>{const o=new T.Mesh(geo,m);o.castShadow=o.receiveShadow=true;return o};
+function peca(objs,{az=-30,el=28,D=14,alvo=[0,.3,0],sombra=1.1,piso=0}={}){e.raiz.visible=false;g.visible=true;g.clear();objs.forEach(o=>g.add(o));e.chao.position.y=piso;e.contato.visible=false;const a=az*Math.PI/180,b=el*Math.PI/180,p=new T.Vector3(...alvo);
+ e.cam.clearViewOffset();e.cam.aspect=640/480;e.cam.near=.5;e.cam.far=100;e.cam.position.set(p.x+Math.sin(a)*Math.cos(b)*D,p.y+Math.sin(b)*D,p.z+Math.cos(a)*Math.cos(b)*D);e.cam.lookAt(p);e.cam.updateProjectionMatrix();e.r.render(e.cena,e.cam);return c.toDataURL('image/png')}
+const sw=(s,x=0,z=0,ry=0)=>{const q=e.geoSw,o=new T.Group();o.add(S(q.base,new T.MeshStandardMaterial({color:s.base,roughness:.45})),S(q.tampa,new T.MeshPhysicalMaterial({color:s.tampa,roughness:.28,clearcoat:.5})),S(q.haste,new T.MeshStandardMaterial({color:s.haste,roughness:.38})));o.position.set(x,.42,z);o.rotation.y=ry;return o};
+const tecla=(perf,r,w,cor,x,z)=>{const geo=M.geoTecla(perf,r,w).clone(),n=geo.attributes.position.count;geo.setAttribute('aLet',new T.Float32BufferAttribute(new Float32Array(n*3).fill(9),3));geo.setAttribute('aCorL',new T.Float32BufferAttribute(new Float32Array(n*3),3));const m=M.matTecla(e.uni);m.color.set(cor);const o=S(geo,m);o.position.set(x,0,z);return o};
+const lista={};
+for(const k in SWITCHES)lista['switch-'+k]=()=>peca([sw(SWITCHES[k],0,0,.5)],{D:5.2,el:30,alvo:[0,.42,0]});
+for(const s of['recartilhado','liso','canelado'])for(const m of['latao','preto','prata'])lista[`botao-${s}-${m}`]=()=>{const b=M.geoBotao(s);return peca([S(b.corpo,e._metal(m)),S(b.marca,new T.MeshStandardMaterial({color:'#111'}))],{D:4.6,el:34,alvo:[0,.22,0]})};
+for(const p of['cereja','seixo','torre'])lista['perfil-'+p]=()=>peca([0,2,3,4].map((r,i)=>tecla(p,r,1,['#e8503a','#f2b632','#f1ece0','#2c3f8f'][i],0,(i-1.5)*1)),{az:-62,el:20,D:11.5,alvo:[0,.3,0]});
+for(const [k,t] of[['reto','reto'],['espiral','espiral']])lista['cabo-'+k]=()=>{const mm=M.medidas(layout('75','abnt2',true)),o=e._cabo({tipo:t,cor:'#e8503a'},mm);o.traverse(q=>q.castShadow=true);o.position.set(1.2,1.65,5.6);return peca([o],{az:-8,el:42,D:27,alvo:[0,0,0]})};
+const inteiro=(est,pose,ex=0)=>{e.raiz.visible=true;g.visible=false;e.chao.position.y=0;e.contato.visible=true;e.montar(para3D(est));e.explodir(ex,true);e.camera({az:-20,el:40,dist:.98,x:0,y:0,z:0,...pose},true);e.desenhar();return c.toDataURL('image/png')};
+for(const k in PRONTAS){lista['cor-'+k]=()=>inteiro({...PRONTAS[k],cabo:'semfio'});lista['alto-'+k]=()=>inteiro({...PRONTAS[k],cabo:'semfio'},{az:0,el:86,dist:1})}
+const A=PRONTAS.arara,sc={cabo:'semfio'};for(const t of['65','75','tkl'])lista['tam-'+t]=()=>inteiro({...A,...sc,tam:t,botao:'nenhum'},{az:0,el:80,dist:t==='tkl'?1:18.6/16.3});
+for(const k in CORES_TECLAS)lista['teclas-'+k]=()=>inteiro({...A,...sc,conj:k,cor:CORES_TECLAS[k].caixa},{az:-14,el:46,dist:.36,x:-4.4,z:.2});
+const canto={az:-34,el:24,dist:.42,x:-5.6,z:1.2};lista['mat-aluminio']=()=>inteiro({...A,...sc},canto);lista['mat-policarbonato']=()=>inteiro({...A,...sc,material:'policarbonato',cor:'#b9dced'},canto);lista['mat-madeira']=()=>inteiro({...A,...sc,material:'madeira',cor:'nogueira'},canto);
+lista['linha-quina']=()=>inteiro({...A,...sc},{...canto,dist:.3,x:-7,z:2.6});lista['linha-seixo']=()=>inteiro({...A,...sc,linha:'seixo'},{...canto,dist:.3,x:-7,z:2.6});
+for(const k of['inox','latao','titanio'])lista['chapa-'+k]=()=>inteiro({...A,...sc,peso:k},{az:168,el:14,dist:.52,y:-.6});lista['chapa-nenhuma']=()=>inteiro({...A,...sc,peso:'nenhuma'},{az:168,el:14,dist:.52,y:-.6});
+for(const [k,m] of[['aluminio',()=>e._metal('#c9ccd1',.36)],['latao',()=>e._metal('latao')],['poli',()=>new T.MeshPhysicalMaterial({color:'#dfe8ee',roughness:.35,transparent:true,opacity:.62})],['fibra',()=>new T.MeshStandardMaterial({color:'#2f6b53',roughness:.6})]])lista['placa-'+k]=()=>{const o=S(M.geoInternos(layout('75','abnt2',true)).placa,m());o.position.y=1.5;return peca([o],{az:-26,el:32,D:42,alvo:[0,.7,0]})};
+lista['luz']=()=>{const u=inteiro({...PRONTAS.jabuticaba,cabo:'semfio'},{az:-24,el:30,dist:.6,x:-3});return u};
+window.nomes=Object.keys(lista);window.tira=k=>lista[k]();document.title='ok';
+</script>
